@@ -20,9 +20,25 @@ README
 C functions:
 
 Memory Mgmt:
-malloc() allocate memory
+malloc() allocate memory => OS gives memory & provides address
 free() release memory
 sizeof() get size of data types
+int *array => holds addresses where integers live
+array[i] => Go to that address + i steps & get int
+
+======================================================
+Memory Visualization
+-----------------------------------------------------
+Memory Address: 0x1000      0x1004      0x1008
+DAta:           [ 64 ]      [ 81 ]      [ 121 ]
+Array Index:     [0]          [1]          [2]
+
+Pointer 'array' holds: 0x1000 (address of first element)
+array[0] -> goes to 0x1000 -> gets 64
+array[1] -> goes to 0x1004 -> gets 81
+array[2] -> goes to 0x1008 -> gets 121
+=======================================================
+
 
 Random Numbers:
 rand() gen rand numbers
@@ -31,11 +47,23 @@ srand() seed rand generator
 Math:
 sqrt() math.h
 
+---------------------------------------------------------
+Constrained random #s:
+
+rand() % N give #s 0 to N-1
++ lower_bound shifts range to start where intended
+to include upper_bound : random_in_range(min, max + 1)
+desired range: 50-200 ; 200 - 50 = 150
+rand() % 150 => 0 - 149
++ lower_bound => 0-149 -> 149+50 = 199 => (50-199)
+random_in_range(50, 200)
+
+--------------------------------------------------------
 I/O 
 printf() ourput results
 atoi() convert string to int
 
---------------------------
+--------------------------------------------------------
 Dynamic Mem Allocations
 
 // allocate mem => heap allocation : manual cleanup
@@ -53,7 +81,7 @@ array[0] = 10; // int array[10]; => stack allocation auto cleanup
 //free mem when done:
 free(array);
 
------------------------------
+-------------------------------------------------------------
 random num gen
 
 #include <stdlib.h, time.h>
@@ -69,7 +97,7 @@ int random_in_range(int min, int max){
     return (rand() % (max - min)) + min;
 }
 
----------------------------------
+-------------------------------------------------------------
 perfect sq detect
 
 #include <math.h, stdio.h>
